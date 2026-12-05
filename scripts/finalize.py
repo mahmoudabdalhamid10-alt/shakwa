@@ -15,6 +15,7 @@ embedding MLP. It was chosen on the validation split (mean top-1 across
 """
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -59,6 +60,16 @@ def sharpen(P, T):
     Q = np.power(np.clip(P, 1e-12, None), 1.0 / T)
     return Q / Q.sum(1, keepdims=True)
 
+
+
+def _clean_en(label):
+    """Make raw DDXPlus evidence labels readable: 'pain somewhere? = top of the head'
+    becomes 'Pain somewhere: top of the head', and yes/no answers read as words."""
+    s = re.sub(r"\?\s*=\s*", ": ", label)
+    s = s.replace(" = ", ": ")
+    s = re.sub(r":\s*Y$", ": Yes", s)
+    s = re.sub(r":\s*N$", ": No", s)
+    return s[:1].upper() + s[1:] if s else s
 
 def main():
     peb = PEB.load(os.path.join(BENCH, "state", "peb"))
@@ -164,7 +175,7 @@ def main():
             "n_conditions": len(conds),
             "trained_on": "DDXPlus train split, 400k cases x 4 completeness levels",
         },
-        "features": [{"name": f["name"], "en": f.get("label_en", f["name"]),
+        "features": [{"name": f["name"], "en": _clean_en(f.get("label_en", f["name"])),
                       "ar": arabic_for(f) if f.get("code") else None,
                       "kind": f.get("kind", "binary"), "n": int(f.get("n_cases", 0)),
                       "ant": bool(f.get("is_antecedent", False))} for f in feats],

@@ -474,14 +474,17 @@ document.querySelectorAll("#sex button").forEach(b=>b.onclick=()=>{
   b.classList.add("on"); render();
 });
 $("q").oninput=renderChips;
+let lastParsed=new Set();
 $("parse").onclick=()=>{
   const hits=extract($("complaint").value);
+  lastParsed.forEach(i=>active.delete(i));
+  lastParsed=new Set(hits);
   hits.forEach(i=>active.add(i));
   renderParsed(hits);
   renderChips(); render();
 };
 $("clear").onclick=()=>{
-  active.clear(); $("complaint").value=""; $("parsed").innerHTML="";
+  active.clear(); lastParsed.clear(); $("complaint").value=""; $("parsed").innerHTML="";
   $("q").value=""; renderChips(); render();
 };
 
