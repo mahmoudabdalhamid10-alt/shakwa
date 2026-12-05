@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inline the model and the metrics into the demo page -> demo/index.html"""
+"""Inline the model and the metrics into one self-contained page -> demo/index.html"""
 import json, os
 
 tpl = open("demo/template.html", encoding="utf-8").read()

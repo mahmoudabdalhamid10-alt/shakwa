@@ -50,7 +50,10 @@ def main():
         path = fetch(name, fid, size, args.dest)
         if is_zip:
             out = path[:-4]          # release_train_patients.csv
-            if not os.path.exists(out):
+            want = zipfile.ZipFile(path).getinfo(zipfile.ZipFile(path).namelist()[0]).file_size
+            # a partial extraction from an interrupted run must not be kept:
+            # it silently shrinks the split instead of failing loudly
+            if not (os.path.exists(out) and os.path.getsize(out) == want):
                 print(f"  {name}: unzipping -> {out}")
                 with zipfile.ZipFile(path) as z:
                     z.extractall(args.dest)

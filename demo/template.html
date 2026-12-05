@@ -2,309 +2,492 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شكوى — من العرض إلى التشخيص</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b3b">
+<title>شكوى · Shakwa — من الأعراض إلى الاحتمالات</title>
 <style>
-  :root{
-    --ink:#0d1b2a; --muted:#5b6b7c; --line:#dfe6ec; --bg:#f6f8fa;
-    --brand:#0f6b6b; --brand-dark:#0a4f4f; --accent:#c2410c; --ok:#15803d;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;
-    line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
-  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .mark{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;
-    display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:0}
-  h1{font-size:24px;margin:0;font-weight:700;letter-spacing:0}
-  .sub{color:var(--muted);font-size:14px;margin-top:2px}
-  .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
-    font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
-  .lang:hover{border-color:var(--brand);color:var(--brand)}
-  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
-  @media (max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h2{font-size:15px;margin:0 0 12px;font-weight:700;color:var(--ink)}
-  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-  label.small{font-size:13px;color:var(--muted)}
-  input[type=number],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;
-    font-size:14px;font-family:inherit;background:#fff;color:var(--ink);width:88px}
-  select{width:auto}
-  .search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
-    font-size:14px;font-family:inherit;margin-bottom:10px}
-  .search:focus{outline:2px solid rgba(15,107,107,.18);border-color:var(--brand)}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;min-height:4px}
-  .chip{background:#eef6f6;border:1px solid #cfe4e4;color:var(--brand-dark);border-radius:999px;
-    padding:5px 10px;font-size:13px;display:inline-flex;gap:7px;align-items:center}
-  .chip b{font-weight:600}
-  .chip button{border:0;background:none;color:var(--brand-dark);cursor:pointer;font-size:15px;
-    line-height:1;padding:0 2px;opacity:.6}
-  .chip button:hover{opacity:1}
-  .list{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
-  .item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid #f0f3f6;
-    font-size:13.5px;cursor:pointer}
-  .item:last-child{border-bottom:0}
-  .item:hover{background:#fafcfc}
-  .item input{margin-top:3px;accent-color:var(--brand);width:15px;height:15px}
-  .item .en{color:var(--muted);font-size:12px;display:block;margin-top:1px;direction:ltr;unicode-bidi:isolate;text-align:start}
-  .item.on{background:#f2f9f9}
-  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .preset{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;
-    font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
-  .preset:hover{border-color:var(--brand);color:var(--brand)}
-  .res{display:flex;flex-direction:column;gap:10px}
-  .dx{border:1px solid var(--line);border-radius:11px;padding:10px 12px;position:relative;overflow:hidden}
-  .dx.top{border-color:#bcdcdc;background:#fbfefe}
-  .dx .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-  .dx .name{font-weight:600;font-size:14.5px}
-  .dx .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand-dark);font-size:14px}
-  .dx .meta{color:var(--muted);font-size:12px;margin-top:2px}
-  .bar{height:5px;border-radius:3px;background:#edf1f4;margin-top:8px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
-  .dx.top .bar i{background:var(--brand-dark)}
-  .hint{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:14px;
-    padding-top:12px}
-  .hint b{color:var(--ink)}
-  .empty{color:var(--muted);font-size:13.5px;padding:22px 6px;text-align:center}
-  footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.7}
-  footer a{color:var(--brand-dark)}
-  .warn{background:#fff8f1;border:1px solid #f3ddc6;color:#8a4b12;border-radius:10px;
-    padding:10px 12px;font-size:12.5px;margin-top:14px}
-  .k{display:inline-block;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+:root{
+  --ink:#0d1b2a; --ink-2:#3d4f63; --muted:#6b7c8f; --line:#e3e8ee;
+  --bg:#f4f6f8; --card:#ffffff; --accent:#0f6b6b; --accent-2:#0b4f4f;
+  --warm:#b4530a; --soft:#eef4f4; --radius:16px;
+  --shadow:0 1px 2px rgba(13,27,42,.06),0 8px 24px rgba(13,27,42,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Kufi Arabic","Cairo","Tajawal",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header.top{display:flex;align-items:center;gap:14px;justify-content:space-between;
+  padding:10px 2px 22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--accent),var(--accent-2));
+  color:#fff;display:grid;place-items:center;font-size:23px;font-weight:700;flex:0 0 auto;
+  box-shadow:0 4px 14px rgba(15,107,107,.32)}
+h1{font-size:21px;margin:0;letter-spacing:-.2px;line-height:1.2}
+.tag{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.15s}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 14px;color:var(--ink-2);font-weight:700;
+  letter-spacing:.01em;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card h2 .hint{font-size:11.5px;font-weight:500;color:var(--muted)}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 120px;min-width:110px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input[type=number],input[type=text],textarea{
+  font-family:inherit;font-size:15px;color:var(--ink);background:#fbfcfd;
+  border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;
+  transition:.15s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 3px rgba(15,107,107,.11)}
+textarea{min-height:88px;resize:vertical;line-height:1.6}
+.seg{display:inline-flex;background:#f0f3f6;border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--ink-2);font-family:inherit;
+  font-size:14px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer;transition:.15s}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(13,27,42,.12)}
+
+.btn{border:0;border-radius:11px;padding:11px 18px;font-family:inherit;font-size:14px;
+  font-weight:650;cursor:pointer;transition:.15s;background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-2)}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.actions{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+.note{font-size:12.5px;color:var(--muted);margin:9px 0 0}
+.parsed{margin-top:11px;display:flex;flex-wrap:wrap;gap:7px}
+.parsed .taghit{background:var(--soft);color:var(--accent-2);border:1px solid #d3e6e6;
+  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.parsed .empty{font-size:12.5px;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-height:290px;overflow:auto;
+  padding-inline-end:4px}
+.chip{display:inline-flex;flex-direction:column;gap:1px;border:1px solid var(--line);
+  background:#fbfcfd;border-radius:12px;padding:8px 12px;cursor:pointer;transition:.13s;
+  text-align:start;font-family:inherit;max-width:100%}
+.chip:hover{border-color:#c4d7d7;background:#fff}
+.chip .ar{font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.35}
+.chip .en{font-size:11px;color:var(--muted);line-height:1.3}
+.chip.on{background:var(--accent);border-color:var(--accent)}
+.chip.on .ar,.chip.on .en{color:#fff}
+.chip.on .en{color:#c8e3e3}
+
+.res{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.cond{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;
+  transition:.15s}
+.cond.top{border-color:#cbe0e0;background:linear-gradient(180deg,#fbfefe,#fff)}
+.cond-head{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.cond-name{font-weight:700;font-size:15.5px;line-height:1.3}
+.cond-name .en{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:1px}
+.pct{font-variant-numeric:tabular-nums;font-weight:750;font-size:16px;color:var(--accent);
+  white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:#eef2f5;margin:10px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),#2f9c8f);transition:width .35s ease}
+.cond .meta{display:flex;gap:10px;font-size:11.5px;color:var(--muted);margin-top:8px;
+  flex-wrap:wrap}
+.why{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);display:none}
+.cond.open .why{display:block}
+.why .wrow{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2);
+  padding:2px 0}
+.why .wname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.why .wbar{flex:0 0 74px;height:5px;background:#eef2f5;border-radius:99px;overflow:hidden}
+.why .wbar i{display:block;height:100%;background:#8fb8b8;border-radius:99px}
+.why .lbl{font-size:11px;color:var(--muted);margin:0 0 6px}
+.toggle{background:none;border:0;color:var(--accent);font-family:inherit;font-size:12px;
+  font-weight:650;cursor:pointer;padding:0;margin-top:8px}
+
+.empty-state{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px;
+  line-height:1.7}
+footer.foot{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.75;
+  border-top:1px solid var(--line);padding-top:16px}
+footer.foot b{color:var(--ink-2)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.stat{font-size:11.5px;color:var(--muted)}
+.stat b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .wrap{padding:14px 12px 48px}
+  h1{font-size:19px}
+  .card{padding:15px}
+  .chips{max-height:230px}
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#e8eef4;--ink-2:#b6c4d2;--muted:#8b9cae;--line:#26333f;--bg:#0f151b;
+    --card:#161e26;--soft:#1b262f;--shadow:0 1px 2px rgba(0,0,0,.4)}
+  input[type=number],input[type=text],textarea{background:#111a21}
+  .chip{background:#111a21}
+  .seg{background:#111a21}
+  .bar,.why .wbar{background:#22303b}
+  .cond.top{background:linear-gradient(180deg,#16211f,#161e26)}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="top">
     <div class="brand">
-      <div class="mark">ش</div>
+      <span class="logo">ش</span>
       <div>
-        <h1 id="t-title">شكوى</h1>
-        <div class="sub" id="t-sub">من الأعراض إلى التشخيص المحتمل — موديل مدرّب على بيانات DDXPlus</div>
+        <h1 id="title">شكوى</h1>
+        <p class="tag" id="subtitle">من الأعراض إلى قائمة احتمالات</p>
       </div>
     </div>
     <button class="lang" id="lang">English</button>
   </header>
 
   <div class="grid">
-    <section class="card">
-      <h2 id="t-input">بيانات الحالة</h2>
-      <div class="row">
-        <label class="small" id="t-age">السن</label>
-        <input type="number" id="age" min="0" max="110" value="45">
-        <label class="small" id="t-sex">النوع</label>
-        <select id="sex">
-          <option value="1" id="t-male">ذكر</option>
-          <option value="0" id="t-female">أنثى</option>
-        </select>
-      </div>
+    <div>
+      <section class="card">
+        <h2><span id="t-patient">بيانات المريض</span></h2>
+        <div class="row">
+          <div class="field">
+            <label id="t-age">السن</label>
+            <input type="number" id="age" min="0" max="110" value="30" inputmode="numeric">
+          </div>
+          <div class="field" style="flex:0 0 auto">
+            <label id="t-sex">النوع</label>
+            <div class="seg" id="sex">
+              <button data-v="M" class="on" id="t-male">ذكر</button>
+              <button data-v="F" id="t-female">أنثى</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div class="presets" id="presets"></div>
+      <section class="card">
+        <h2><span id="t-text">اكتب الشكوى بكلامك</span><span class="hint" id="t-text-hint">عربي أو إنجليزي</span></h2>
+        <textarea id="complaint" placeholder="عندي سخونية وكحة من ٣ أيام وضيق نفس…"></textarea>
+        <div class="actions">
+          <button class="btn" id="parse">اقرأ الشكوى</button>
+          <button class="btn ghost" id="clear">مسح الكل</button>
+        </div>
+        <div class="parsed" id="parsed"></div>
+      </section>
 
-      <input class="search" id="search" placeholder="دوّر على عرض… (كحة، ألم صدر، دوخة)">
-      <div class="chips" id="chips"></div>
-      <div class="list" id="list"></div>
+      <section class="card">
+        <h2><span id="t-findings">الأعراض</span><span class="hint" id="count">0</span></h2>
+        <input type="text" id="q" placeholder="ابحث عن عرض…">
+        <div class="chips" id="chips"></div>
+      </section>
+    </div>
 
-      <div class="hint" id="hint"></div>
-    </section>
-
-    <section class="card">
-      <h2 id="t-res">الاحتمالات المرتّبة</h2>
-      <div class="res" id="res"></div>
-      <div class="warn" id="t-warn"></div>
-    </section>
+    <div>
+      <section class="card" style="position:sticky;top:14px">
+        <h2><span id="t-results">الاحتمالات</span><span class="hint" id="t-results-hint">مرتبة تنازليًا</span></h2>
+        <div id="results" class="res"></div>
+      </section>
+    </div>
   </div>
 
-  <footer id="t-foot"></footer>
+  <footer class="foot">
+    <p id="t-foot1"><b>مهم:</b> المشروع تعليمي، مش جهاز طبي. الأرقام محسوبة على بيانات مصطنعة (DDXPlus)، وحدود الدقة الحقيقية أقل من كده بكتير. متستخدمهوش لتشخيص حد.</p>
+    <div class="stats" id="stats"></div>
+  </footer>
 </div>
 
-<script>window.MODEL = __MODEL_JSON__; window.METRICS = __METRICS_JSON__;</script>
 <script>
-(function(){
-  const M = window.MODEL, F = M.features, C = M.conditions;
-  const N = F.length, K = C.length, T = M.model.temperature;
-  const IDX = {}; F.forEach((f,i)=>IDX[f.name]=i);
-  const ageIdx = IDX['age'], sexIdx = IDX['sex'];
+const MODEL = __MODEL_JSON__;
+const METRICS = __METRICS_JSON__;
 
-  const I18N = {
-    ar: {title:"شكوى", sub:"من الأعراض إلى التشخيص المحتمل — موديل مدرّب على بيانات DDXPlus",
-      input:"بيانات الحالة", age:"السن", sex:"النوع", male:"ذكر", female:"أنثى",
-      res:"الاحتمالات المرتّبة", search:"دوّر على عرض… (كحة، ألم صدر، دوخة)",
-      noFindings:"اختار الأعراض اللي عند المريض، والاحتمالات هتتحدّث لوحدها.",
-      hint0:"الموديل لسه مشافش حاجة. اختار عرض واحد على الأقل.",
-      hintN:(k,acc)=>`مع <b>${k}</b> ${k===1?"عرض":"أعراض"}، الموديل بيجيب التشخيص الصح في أول اختيار في حوالي <b>${acc}%</b> من الحالات في بيانات الاختبار.`,
-      warn:"أداة تعليمية على بيانات مرضى مُصنّعة، مش نصيحة طبية ومش بديل عن طبيب. الدقة على مرضى حقيقيين أقل من الأرقام اللي فوق.",
-      foot:`مبني على <a href="https://mila-iqia.github.io/ddxplus/" target="_blank" rel="noopener">DDXPlus</a> (CC-BY 4.0، Tchango وآخرون، NeurIPS 2022). الكود والموديل على جيت هب.`,
-      presets:[["حرارة وكحة ونهجان","preset-fever"],["دوخة ورفرفة قلب","preset-heart"],["ألم صدر بالمجهود","preset-chest"]],
-      presetNames:{fever:"حرارة + كحة + نهجان",heart:"دوخة + رفرفة قلب",chest:"ألم صدر بالمجهود + عرق"},
-      nSelected:(n)=>`${n} مختارة`},
-    en: {title:"Shakwa", sub:"From symptoms to likely diagnosis - a model trained on DDXPlus",
-      input:"The case", age:"Age", sex:"Sex", male:"Male", female:"Female",
-      res:"Ranked conditions", search:"Search a finding... (cough, chest pain, dizziness)",
-      noFindings:"Pick the findings the patient has; the ranking updates as you go.",
-      hint0:"Nothing selected yet. Add at least one finding.",
-      hintN:(k,acc)=>`With <b>${k}</b> finding${k===1?"":"s"}, the true condition is the model's top pick in about <b>${acc}%</b> of held-out test cases.`,
-      warn:"Teaching tool built on synthetic patients. Not medical advice and no substitute for a doctor. Accuracy on real patients is lower than the numbers above.",
-      foot:`Built on <a href="https://mila-iqia.github.io/ddxplus/" target="_blank" rel="noopener">DDXPlus</a> (CC-BY 4.0, Tchango et al., NeurIPS 2022). Code and model on GitHub.`,
-      presets:[["Fever, cough, breathless","preset-fever"],["Dizziness + palpitations","preset-heart"],["Chest pain on effort","preset-chest"]],
-      presetNames:{fever:"Fever + cough + breathless",heart:"Dizziness + palpitations",chest:"Chest pain on effort + sweating"},
-      nSelected:(n)=>`${n} selected`}
-  };
-  let lang = "ar";
-  const t = (k)=>I18N[lang][k];
-  const curve = (window.METRICS && window.METRICS.by_findings) || {};
-  function accFor(k){
-    const keys = Object.keys(curve).map(Number).sort((a,b)=>a-b);
-    if(!keys.length) return null;
-    let best = keys[0];
-    for(const x of keys){ if(x<=k) best = x; }
-    return Math.round(curve[best].top1*100);
+/* ---------- text normalisation, same rules as scripts/text_layer.py ---------- */
+const AR_MAP = {"أ":"ا","إ":"ا","آ":"ا","ى":"ي","ة":"ه","ؤ":"و","ئ":"ي","ـ":""};
+function norm(t){
+  t = String(t).toLowerCase();
+  t = t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g,"");
+  t = t.replace(/[أإآىةؤئـ]/g, c => AR_MAP[c]);
+  t = t.replace(/[^\p{L}\p{N}]+/gu," ");
+  return " " + t.trim() + " ";
+}
+const NEG = ["no ","not ","without ","denies","never ","n't ","مفيش","مش ","بدون","من غير","لا يوجد","مافيش"];
+
+/* ---------- model ---------- */
+const NF = MODEL.features.length;
+const NC = MODEL.conditions.length;
+const L = MODEL.peb.L.map(r=>Float32Array.from(r));
+const W = Float32Array.from(MODEL.peb.w);
+const B = Float32Array.from(MODEL.peb.b);
+const M = {};
+for (const k in MODEL.mlp) M[k] = MODEL.mlp[k].map ? MODEL.mlp[k].map(r=>Array.isArray(r)?Float32Array.from(r):r) : MODEL.mlp[k];
+M.E = MODEL.mlp.E.map(r=>Float32Array.from(r));
+M.V = MODEL.mlp.V.map(r=>Float32Array.from(r));
+M.W1 = MODEL.mlp.W1.map(r=>Float32Array.from(r));
+M.W2 = MODEL.mlp.W2.map(r=>Float32Array.from(r));
+M.W3 = MODEL.mlp.W3.map(r=>Float32Array.from(r));
+M.b1 = Float32Array.from(MODEL.mlp.b1); M.b2 = Float32Array.from(MODEL.mlp.b2);
+M.b3 = Float32Array.from(MODEL.mlp.b3);
+const D = M.E[0].length, H1 = M.W1[0].length, H2 = M.W2[0].length;
+const BLEND = MODEL.model.blend, TEMP = MODEL.model.temperature;
+
+function softmax(z){
+  let mx=-1e9; for(const v of z) if(v>mx) mx=v;
+  let s=0; const e=new Float64Array(z.length);
+  for(let i=0;i<z.length;i++){ e[i]=Math.exp(z[i]-mx); s+=e[i]; }
+  for(let i=0;i<z.length;i++) e[i]/=s;
+  return e;
+}
+
+/* one forward pass for a set of active feature ids */
+function forward(ids, age, sex){
+  const z1 = new Float64Array(NC);
+  for(let c=0;c<NC;c++) z1[c]=B[c];
+  for(const i of ids){
+    const w=W[i], row=L[i];
+    for(let c=0;c<NC;c++) z1[c]+=w*row[c];
   }
+  // the nine extra evidences the per-evidence model was trained with
+  const bucket=Math.max(0,Math.min(6,Math.floor(age/10)));
+  const ex=[NF+bucket, NF+7+(sex==="M"?1:0)];
+  for(const i of ex){ const w=W[i], row=L[i]; for(let c=0;c<NC;c++) z1[c]+=w*row[c]; }
 
-  // --- state
-  const selected = new Set();
-  const $ = (id)=>document.getElementById(id);
-
-  // --- feature list, ordered by how often the finding shows up in the data
-  const all = F.map((f,i)=>({f,i})).filter(x=>x.f.name!=='age'&&x.f.name!=='sex');
-  const symptoms = all.filter(x=>!x.f.ant && !/^E_\d+_@_V_(10|11|123)$/.test(x.f.name));
-  symptoms.sort((a,b)=>(b.f.n||0)-(a.f.n||0));
-  const ranked = all.slice().sort((a,b)=>(b.f.n||0)-(a.f.n||0));
-
-  function label(f){ return (lang==='ar' && f.ar) ? f.ar : f.en; }
-  function sublabel(f){ return (lang==='ar' && f.ar) ? f.en : ''; }
-
-  function renderList(){
-    const q = $('search').value.trim().toLowerCase();
-    const box = $('list'); box.innerHTML='';
-    let rows = symptoms;
-    if(q){
-      rows = ranked.filter(x=>(x.f.ar||'').toLowerCase().includes(q)||
-                               (x.f.en||'').toLowerCase().includes(q)||
-                               x.f.name.toLowerCase().includes(q)).slice(0,60);
-    } else {
-      rows = symptoms.slice(0,30);
-    }
-    if(!rows.length){ box.innerHTML = '<div class="empty">—</div>'; return; }
-    for(const {f,i} of rows){
-      const d = document.createElement('label');
-      d.className = 'item' + (selected.has(f.name)?' on':'');
-      const cb = document.createElement('input'); cb.type='checkbox';
-      cb.checked = selected.has(f.name);
-      cb.onchange = ()=>{ cb.checked ? selected.add(f.name) : selected.delete(f.name); renderAll(); };
-      const span = document.createElement('span');
-      span.innerHTML = `<b>${label(f)}</b>` + (sublabel(f)?`<span class="en">${sublabel(f)}</span>`:'');
-      d.appendChild(cb); d.appendChild(span);
-      box.appendChild(d);
-    }
+  const cnt = ids.length;
+  const inv = 1/Math.sqrt(Math.max(cnt,1));
+  const z0 = new Float32Array(D+3);
+  for(const i of ids){ const e=M.E[i]; for(let d=0;d<D;d++) z0[d]+=e[d]*inv; }
+  z0[D]=Math.min(age,110)/100; z0[D+1]= sex==="M"?1:0; z0[D+2]=Math.log1p(cnt);
+  const h1=new Float32Array(H1);
+  for(let j=0;j<H1;j++){
+    let s=M.b1[j];
+    const wj=M.W1;
+    for(let d=0;d<D+3;d++) s+=z0[d]*wj[d][j];
+    h1[j]=s>0?s:0;
   }
-
-  function renderChips(){
-    const box = $('chips'); box.innerHTML='';
-    const names = [...selected];
-    if(!names.length){ box.innerHTML = `<span class="small" style="color:var(--muted);font-size:12.5px">${t('nSelected')(0)}</span>`; return; }
-    for(const n of names){
-      const f = F[IDX[n]];
-      const c = document.createElement('span'); c.className='chip';
-      c.innerHTML = `<b>${label(f)}</b>`;
-      const b = document.createElement('button'); b.textContent='×'; b.title='remove';
-      b.onclick = ()=>{ selected.delete(n); renderAll(); };
-      c.appendChild(b); box.appendChild(c);
-    }
+  const h2=new Float32Array(H2);
+  for(let j=0;j<H2;j++){
+    let s=M.b2[j];
+    for(let d=0;d<H1;d++) s+=h1[d]*M.W2[d][j];
+    h2[j]=s>0?s:0;
   }
-
-  function predict(){
-    const x = new Float32Array(N);
-    for(const n of selected){ const i = IDX[n]; if(i!==undefined) x[i]=1; }
-    x[ageIdx] = Math.min(parseFloat($('age').value)||0, 110)/100;
-    x[sexIdx] = parseInt($('sex').value,10)||0;
-    const z = new Float32Array(K);
-    for(let c=0;c<K;c++){
-      const w = M.coef[c]; let s = M.intercept[c];
-      for(let i=0;i<N;i++){ if(x[i]) s += w[i]*x[i]; }
-      z[c] = s/T;
-    }
-    let mx = -Infinity; for(let c=0;c<K;c++) if(z[c]>mx) mx=z[c];
-    let sum=0; const p=new Float32Array(K);
-    for(let c=0;c<K;c++){ p[c]=Math.exp(z[c]-mx); sum+=p[c]; }
-    for(let c=0;c<K;c++) p[c]/=sum;
-    const order = [...Array(K).keys()].sort((a,b)=>p[b]-p[a]);
-    return {p, order};
+  const z2=new Float64Array(NC);
+  for(let c=0;c<NC;c++){
+    let s=M.b3[c];
+    for(let d=0;d<H2;d++) s+=h2[d]*M.W3[d][c];
+    for(const i of ids) s+=M.V[i][c];
+    z2[c]=s;
   }
+  return [z1,z2];
+}
 
-  function renderResults(){
-    const box = $('res'); box.innerHTML='';
-    if(!selected.size && !window.__force){
-      box.innerHTML = `<div class="empty">${t('noFindings')}</div>`;
-      $('hint').innerHTML = t('hint0');
-      return;
-    }
-    const {p, order} = predict();
-    const top = order.slice(0,8);
-    for(const c of top){
-      const cond = C[c];
-      const pct = (p[c]*100);
-      const d = document.createElement('div');
-      d.className = 'dx' + (c===order[0]?' top':'');
-      d.innerHTML = `<div class="head"><span class="name">${lang==='ar'&&cond.ar?cond.ar:cond.name}</span>
-        <span class="pct">${pct.toFixed(1)}%</span></div>
-        <div class="meta">ICD-10 ${cond.icd10} · ${lang==='ar'&&cond.ar?cond.name:''}</div>
-        <div class="bar"><i style="width:${Math.max(pct,0.4)}%"></i></div>`;
-      box.appendChild(d);
-    }
-    const k = selected.size;
-    const acc = accFor(k);
-    $('hint').innerHTML = (k && acc!==null) ? t('hintN')(k, acc) : t('hint0');
+function predict(ids, age, sex){
+  const [z1,z2]=forward(ids,age,sex);
+  const p1=softmax(z1), p2=softmax(z2);
+  const p=new Float64Array(NC);
+  let s=0;
+  for(let c=0;c<NC;c++){ p[c]=Math.pow(Math.max(BLEND*p1[c]+(1-BLEND)*p2[c],1e-12),1/TEMP); s+=p[c]; }
+  for(let c=0;c<NC;c++) p[c]/=s;
+  return p;
+}
+
+/* leave-one-finding-out: how much each finding lifted each condition */
+function attribution(ids, age, sex, base){
+  const [z1,z2]=forward(ids,age,sex);
+  const out=[];
+  for(const i of ids){
+    const rest=ids.filter(x=>x!==i);
+    const [a,b]=forward(rest,age,sex);
+    const d=new Float64Array(NC);
+    for(let c=0;c<NC;c++) d[c]=(z1[c]-a[c])+(z2[c]-b[c]);
+    out.push({i, d});
   }
+  return out;
+}
 
-  function renderAll(){ renderChips(); renderList(); renderResults(); }
+/* ---------- state ---------- */
+let active = new Set();
+let lang = "ar";
+let showAll = false;
+const $ = id => document.getElementById(id);
 
-  function applyLang(){
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
-    $('t-title').textContent = t('title');
-    $('t-sub').textContent = t('sub');
-    $('t-input').textContent = t('input');
-    $('t-res').textContent = t('res');
-    $('t-age').textContent = t('age');
-    $('t-sex').textContent = t('sex');
-    $('t-male').textContent = t('male');
-    $('t-female').textContent = t('female');
-    $('t-warn').textContent = t('warn');
-    $('t-foot').innerHTML = t('foot');
-    $('search').placeholder = t('search');
-    $('lang').textContent = lang==='ar' ? 'English' : 'عربي';
-    renderPresets(); renderAll();
-  }
+/* ---------- lexicon ---------- */
+const LEX = MODEL.lexicon.map(e=>({
+  f:e.f,
+  pats:[e.en,e.ar].filter(a=>a&&a.length).map(list=>{
+    const alts=list.map(p=>norm(p).trim()).filter(Boolean)
+      .sort((x,y)=>y.length-x.length).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    return alts.length?new RegExp("(?:^| )(?:"+alts.join("|")+")"):null;
+  }).filter(Boolean)
+}));
 
-  const PRESETS = {
-    'preset-fever':  ['E_91','E_201','E_66','E_94','E_220'],
-    'preset-heart':  ['E_82','E_155','E_164','E_76','E_89'],
-    'preset-chest':  ['E_218','E_50','E_66','E_155','E_53']
-  };
-  function renderPresets(){
-    const box = $('presets'); box.innerHTML='';
-    for(const [labelKey,id] of t('presets')){
-      const b = document.createElement('button'); b.className='preset';
-      b.textContent = t('presetNames')[id.split('-')[1]];
-      b.onclick = ()=>{ selected.clear(); PRESETS[id].forEach(n=>selected.add(n)); renderAll(); };
-      box.appendChild(b);
+function extract(text){
+  const t=norm(text), hits=[];
+  for(const e of LEX){
+    for(const p of e.pats){
+      const m=p.exec(t);
+      if(!m) continue;
+      const win=t.slice(Math.max(0,m.index-26),m.index);
+      if(NEG.some(n=>win.includes(n))) break;
+      hits.push(...e.f); break;
     }
   }
+  return [...new Set(hits)];
+}
 
-  const params = new URLSearchParams(location.search);
-  if(params.get('lang')==='en') lang='en';
-  $('lang').onclick = ()=>{ lang = lang==='ar'?'en':'ar'; applyLang(); };
-  $('search').oninput = renderList;
-  $('age').oninput = renderResults;
-  $('sex').onchange = renderResults;
-  applyLang();
-  const p0 = params.get('preset');
-  if(p0 && PRESETS['preset-'+p0]){ PRESETS['preset-'+p0].forEach(n=>selected.add(n)); renderAll(); }
-  if(params.get('age')){ $('age').value = params.get('age'); renderResults(); }
-})();
+/* ---------- rendering ---------- */
+const T = {
+  ar:{title:"شكوى",subtitle:"من الأعراض إلى قائمة احتمالات",patient:"بيانات المريض",age:"السن",
+      sex:"النوع",male:"ذكر",female:"أنثى",text:"اكتب الشكوى بكلامك",hint:"عربي أو إنجليزي",
+      parse:"اقرأ الشكوى",clear:"مسح الكل",findings:"الأعراض",search:"ابحث عن عرض…",
+      results:"الاحتمالات",resHint:"مرتبة تنازليًا",why:"ليه؟",whyLbl:"أكتر أعراض رفعت الترشيح",
+      none:"مفيش أعراض مختارة. اكتب الشكوى أو اختار من القائمة، والاحتمالات هتظهر هنا.",
+      noneHit:"الشكوى مفيهاش أعراض معروفة للبرنامج. جرّب كلمات تانية أو اختار من القائمة.",
+      found:"لقينا",pick:"عرض من شكوتك",more:"عرض الكل",less:"أقل",prior:"من غير أعراض:",
+      icd:"ICD-10",sev:"خطورة",ph:"عندي سخونية وكحة من ٣ أيام وضيق نفس…"},
+  en:{title:"Shakwa",subtitle:"From symptoms to a ranked list of conditions",patient:"Patient",
+      age:"Age",sex:"Sex",male:"Male",female:"Female",text:"Describe the complaint in your own words",
+      hint:"Arabic or English",parse:"Read the complaint",clear:"Clear all",findings:"Findings",
+      search:"Search a finding…",results:"Probabilities",resHint:"most likely first",why:"Why?",
+      whyLbl:"Findings that lifted this ranking",none:"No findings selected yet. Type a complaint or pick from the list and the ranking appears here.",
+      noneHit:"No known symptom found in that text. Try other words or pick from the list.",
+      found:"Matched",pick:"from your text",more:"Show all",less:"Fewer",prior:"With no findings:",
+      icd:"ICD-10",sev:"severity",ph:"fever and cough for 3 days, short of breath…"}
+};
+
+function label(f){
+  const primary = lang==="ar" ? (f.ar||f.en) : f.en;
+  const secondary = lang==="ar" ? f.en : (f.ar||"");
+  return [primary, secondary];
+}
+function condLabel(c){
+  return lang==="ar" ? [c.ar||c.name, c.name] : [c.name, c.ar||""];
+}
+
+function renderChips(){
+  const q = norm($("q").value).trim();
+  let list = MODEL.features.map((f,i)=>({f,i})).filter(o=>o.f.n>0);
+  if(q) list = list.filter(o=>norm(o.f.en+" "+(o.f.ar||"")).includes(q));
+  else if(!showAll) list = list.slice().sort((a,b)=>b.f.n-a.f.n).slice(0,26);
+  const box=$("chips"); box.innerHTML="";
+  for(const {f,i} of list.slice(0, q?80:200)){
+    const [p,s]=label(f);
+    const b=document.createElement("button");
+    b.className="chip"+(active.has(i)?" on":"");
+    b.innerHTML='<span class="ar"></span><span class="en"></span>';
+    b.children[0].textContent=p; b.children[1].textContent=s;
+    b.onclick=()=>{ active.has(i)?active.delete(i):active.add(i); renderChips(); render(); };
+    box.appendChild(b);
+  }
+  const btn=document.createElement("button");
+  btn.className="btn ghost"; btn.style.marginTop="10px";
+  btn.textContent = showAll ? T[lang].less : T[lang].more;
+  btn.onclick=()=>{ showAll=!showAll; renderChips(); };
+  box.appendChild(btn);
+  $("count").textContent = active.size ? String(active.size) : "";
+}
+
+function renderParsed(hits){
+  const box=$("parsed"); box.innerHTML="";
+  if(!hits || !hits.length) return;
+  const head=document.createElement("span");
+  head.className="empty"; head.textContent=T[lang].found+" "+hits.length+" "+T[lang].pick+":";
+  box.appendChild(head);
+  for(const i of hits){
+    const [p]=label(MODEL.features[i]);
+    const s=document.createElement("span"); s.className="taghit"; s.textContent=p;
+    box.appendChild(s);
+  }
+}
+
+function render(){
+  const ids=[...active];
+  const age=Math.max(0,Math.min(110, parseInt($("age").value||"30",10)));
+  const sex=document.querySelector("#sex button.on").dataset.v;
+  const out=$("results");
+  if(!ids.length){
+    out.innerHTML='<div class="empty-state">'+T[lang].none+'</div>';
+    return;
+  }
+  const p=predict(ids,age,sex);
+  const order=[...Array(NC).keys()].sort((a,b)=>p[b]-p[a]).slice(0,6);
+  const attrs=attribution(ids,age,sex);
+  const maxP=p[order[0]];
+  out.innerHTML="";
+  order.forEach((c,rank)=>{
+    const [p1,p2]=condLabel(MODEL.conditions[c]);
+    const card=document.createElement("div");
+    card.className="cond"+(rank===0?" top":"");
+    const score=attrs.map(a=>({i:a.i, v:a.d[c]}));
+    const total=score.reduce((s,x)=>s+Math.max(x.v,0),0);
+    const top=score.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
+    const maxv=Math.max(...top.map(x=>x.v),1e-9);
+    let why="";
+    if(top.length){
+      why='<button class="toggle">'+T[lang].why+'</button><div class="why"><p class="lbl">'+
+        T[lang].whyLbl+'</p>'+top.map(x=>{
+          const [np]=label(MODEL.features[x.i]);
+          const share=total>0?Math.round(100*x.v/total):0;
+          return '<div class="wrow"><span class="wname"></span>'+
+            '<span class="wbar"><i style="width:'+Math.max(6,Math.round(100*x.v/maxv))+'%"></i></span>'+
+            '<span style="font-variant-numeric:tabular-nums;color:#6b7c8f">'+share+'%</span></div>';
+        }).join("")+'</div>';
+    }
+    card.innerHTML =
+      '<div class="cond-head"><div class="cond-name"><span class="n"></span>'+
+      '<span class="en"></span></div><div class="pct">'+(100*p[c]).toFixed(1)+'%</div></div>'+
+      '<div class="bar"><i style="width:'+Math.max(2,Math.round(100*p[c]/maxP))+'%"></i></div>'+
+      '<div class="meta"><span>'+T[lang].icd+': '+MODEL.conditions[c].icd10+'</span>'+
+      '<span>'+T[lang].sev+': '+MODEL.conditions[c].severity+'</span></div>'+why;
+    card.querySelector(".cond-name .n").textContent=p1;
+    card.querySelector(".cond-name .en").textContent=p2;
+    const names=card.querySelectorAll(".wname");
+    top.forEach((x,k)=>{ names[k].textContent=label(MODEL.features[x.i])[0]; });
+    const tg=card.querySelector(".toggle");
+    if(tg) tg.onclick=()=>card.classList.toggle("open");
+    out.appendChild(card);
+  });
+}
+
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  $("title").textContent=t.title; $("subtitle").textContent=t.subtitle;
+  $("t-patient").textContent=t.patient; $("t-age").textContent=t.age; $("t-sex").textContent=t.sex;
+  $("t-male").textContent=t.male; $("t-female").textContent=t.female;
+  $("t-text").textContent=t.text; $("t-text-hint").textContent=t.hint;
+  $("parse").textContent=t.parse; $("clear").textContent=t.clear;
+  $("t-findings").textContent=t.findings; $("q").placeholder=t.search;
+  $("t-results").textContent=t.results; $("t-results-hint").textContent=t.resHint;
+  $("complaint").placeholder=t.ph;
+  $("lang").textContent = lang==="ar"?"English":"العربية";
+  renderChips(); render(); if(typeof renderStats==="function") renderStats();
+}
+
+/* ---------- wiring ---------- */
+$("lang").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
+$("age").oninput=render;
+document.querySelectorAll("#sex button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#sex button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); render();
+});
+$("q").oninput=renderChips;
+$("parse").onclick=()=>{
+  const hits=extract($("complaint").value);
+  hits.forEach(i=>active.add(i));
+  renderParsed(hits);
+  renderChips(); render();
+};
+$("clear").onclick=()=>{
+  active.clear(); $("complaint").value=""; $("parsed").innerHTML="";
+  $("q").value=""; renderChips(); render();
+};
+
+function renderStats(){
+  const b=METRICS.by_findings, el=$("stats");
+  const items=[[b["1"].top1,"1"],[b["3"].top1,"3"],[b["5"].top1,"5"],[METRICS.full.top1,"all"]];
+  el.innerHTML=items.map(([v,k])=>'<div class="stat"><b>'+(100*v).toFixed(1)+'%</b>'+
+    (lang==="ar"?(k==="all"?"دقة بكل الأعراض":"دقة عند "+k+" عرض")
+               :("top-1 with "+(k==="all"?"all findings":k+" finding"+(k==="1"?"":"s"))))+'</div>').join("");
+}
+
+applyLang();
+renderStats();
 </script>
 </body>
 </html>

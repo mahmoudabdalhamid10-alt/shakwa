@@ -1,0 +1,72 @@
+{
+ "lexicon": {
+  "entries": 100,
+  "feature_links": 105
+ },
+ "sources": {
+  "gretel": {
+   "rows": 1065,
+   "labels": 22,
+   "coverage": 0.9427230046948357,
+   "mean_findings": 2.667605633802817,
+   "examples_without_findings": [
+    "I've been having a lot of trouble urinating. I feel like I have to go all the time, and when I do, it hurts. My urine is",
+    "I have sores on my face that are healing very slowly and are getting infected. The sores are large and painful to the to",
+    "I'm having trouble concentrating and my emotions are all over the place. My mind feels cloudy and foggy at times, making",
+    "I've been having trouble seeing things clearly and they look distorted.",
+    "I have been having a problem with my pee. It smells funny and sometimes it is red or black. I also have been having trou"
+   ],
+   "end_to_end:pneumonia->Pneumonia": {
+    "rows": 47,
+    "top1": 0.2553191489361702,
+    "top3": 0.8936170212765957
+   },
+   "end_to_end:gastroesophageal reflux disease->GERD": {
+    "rows": 49,
+    "top1": 0.32653061224489793,
+    "top3": 0.3877551020408163
+   },
+   "loose_label_overlap_not_counted": {
+    "common cold->URTI": 49,
+    "bronchial asthma->Bronchospasm / acute asthma exacerbation": 50
+   },
+   "text_only_classifier": {
+    "accuracy_5fold": 0.9417840375586856,
+    "std": 0.015023474178403757,
+    "note": "trained inside this source alone; its label space is not DDXPlus's"
+   }
+  },
+  "symptom2disease": {
+   "rows": 1200,
+   "labels": 24,
+   "coverage": 0.9158333333333334,
+   "mean_findings": 2.5233333333333334,
+   "examples_without_findings": [
+    "There is a silver like dusting on my skin, especially on my lower back and scalp. This dusting is made up of small scale",
+    "The skin on my palms and soles is thickened and has deep cracks. These cracks are painful and bleed easily.",
+    "My skin is very sensitive and reacts easily to changes in temperature or humidity. I often have to be careful about what",
+    "My nails have small dents on them. Even my joints have started to pain severely. There is a silver like dusting on my sk",
+    "I'm having joint discomfort in my fingers, wrists, and knees. The pain is frequently aching and throbbing, and it worsen"
+   ],
+   "end_to_end:pneumonia->Pneumonia": {
+    "rows": 50,
+    "top1": 0.36,
+    "top3": 0.94
+   },
+   "end_to_end:gastroesophageal reflux disease->GERD": {
+    "rows": 50,
+    "top1": 0.34,
+    "top3": 0.36
+   },
+   "loose_label_overlap_not_counted": {
+    "common cold->URTI": 50,
+    "bronchial asthma->Bronchospasm / acute asthma exacerbation": 50
+   },
+   "text_only_classifier": {
+    "accuracy_5fold": 0.9716666666666667,
+    "std": 0.03020761493398645,
+    "note": "trained inside this source alone; its label space is not DDXPlus's"
+   }
+  }
+ }
+}

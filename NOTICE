@@ -18,3 +18,21 @@ per-case table and a sparse feature matrix; findings were given plain-English
 and Arabic labels; a logistic-regression model was trained and calibrated on
 the training split; weights are redistributed as a derivative of the data under
 the same CC-BY 4.0 terms.
+
+-------------------------------------------------------------------------------
+Real-language symptom corpora used by the free-text layer (scripts/lexicon.py,
+scripts/text_layer.py). Both are Apache-2.0.
+
+  Gretel symptom_to_diagnosis
+  https://huggingface.co/datasets/gretelai/symptom_to_diagnosis
+  Licence: Apache-2.0. 1,065 patient-style symptom descriptions over 22
+  diagnoses, adapted by Gretel from the Symptom2Disease dataset and rewritten
+  with an LLM to read like a person talking to a doctor.
+
+  Symptom2Disease
+  https://huggingface.co/datasets/NeuronZero/Symptom2Disease
+  Licence: Apache-2.0. 1,200 descriptions over 24 diagnoses, originally
+  published by Jahanzaib Malik on Kaggle.
+
+Neither corpus is merged into the 49-condition accuracy figures. They are used
+only to build and score the free-text layer, and are reported separately.

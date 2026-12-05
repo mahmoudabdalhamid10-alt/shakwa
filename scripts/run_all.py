@@ -1,32 +1,45 @@
 #!/usr/bin/env python3
-"""One command: download -> build -> train -> evaluate -> export -> demo.
+"""One command: download -> build -> train every candidate -> pick -> demo.
 
-Runs the stages in separate processes so a 1 GB machine never holds two big
-arrays at once. Total time on one CPU: about 5 minutes.
+Each stage runs in its own process so a small machine never holds two big
+arrays at once. The training stages are time-boxed and resumable, so this
+driver keeps handing them the remaining time until they report done.
 """
-import subprocess, sys
+import subprocess
+import sys
 
 PYTHON = sys.executable
-STAGES = [
-    [PYTHON, "scripts/download_data.py"],
-    [PYTHON, "scripts/build_dataset.py", "--stage", "cases", "--splits", "train"],
-    [PYTHON, "scripts/build_dataset.py", "--stage", "cases", "--splits", "validate,test", "--append"],
-    [PYTHON, "scripts/build_dataset.py", "--stage", "matrix"],
-    [PYTHON, "scripts/build_dataset.py", "--stage", "docs"],
-    [PYTHON, "scripts/train.py", "--stage", "fit"],
-    [PYTHON, "scripts/train.py", "--stage", "eval"],
-    [PYTHON, "scripts/make_reports.py"],
-    [PYTHON, "scripts/export_model.py"],
-    [PYTHON, "scripts/build_demo.py"],
-]
+
+
+def run(cmd, repeat_until_done=False):
+    print("\n$", " ".join(cmd[1:]), flush=True)
+    while True:
+        r = subprocess.run(cmd)
+        if r.returncode == 0:
+            return
+        if r.returncode != 3 or not repeat_until_done:
+            sys.exit(f"stage failed: {' '.join(cmd)}")
 
 
 def main():
-    for cmd in STAGES:
-        print("\n$", " ".join(cmd[1:]), flush=True)
-        r = subprocess.run(cmd)
-        if r.returncode:
-            sys.exit(f"stage failed: {' '.join(cmd)}")
+    run([PYTHON, "scripts/download_data.py"])
+    run([PYTHON, "scripts/build_dataset.py", "--stage", "cases",
+         "--splits", "train,validate,test"])
+    run([PYTHON, "scripts/build_dataset.py", "--stage", "matrix"])
+    run([PYTHON, "scripts/build_dataset.py", "--stage", "docs"])
+    run([PYTHON, "scripts/bench.py", "prep", "--stage", "subsets"])
+    run([PYTHON, "scripts/bench.py", "prep", "--stage", "old"])
+    run([PYTHON, "scripts/bench.py", "prep", "--stage", "aug"])
+    for model, train in (("lr_old", "old"), ("peb", "aug"), ("mlp", "aug"), ("lgbm", "aug")):
+        run([PYTHON, "scripts/bench.py", "fit", model, "--train", train, "--minutes", "1.5"],
+            repeat_until_done=True)
+        run([PYTHON, "scripts/bench.py", "predict", model])
+    run([PYTHON, "scripts/bench.py", "report", "--models", "lr_old,peb,mlp,lgbm",
+         "--ensemble"])
+    run([PYTHON, "scripts/finalize.py"])
+    run([PYTHON, "scripts/text_layer.py"])
+    run([PYTHON, "scripts/make_reports.py"])
+    run([PYTHON, "scripts/build_demo.py"])
     print("\nDone. Open demo/index.html, or reports/metrics.json for the numbers.")
 
 
