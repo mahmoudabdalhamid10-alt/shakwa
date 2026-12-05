@@ -48,7 +48,9 @@ def norm(text):
     text = unicodedata.normalize("NFKC", str(text)).lower()
     text = TASHKEEL.sub("", text)
     text = text.translate(AR_MAP)
-    text = re.sub(r"[^\w\u0600-\u06ff]+", " ", text)
+    text = re.sub(r"\b(but|however|although)\b|لكن|بس ", " | ", text)
+    text = re.sub(r"[.,!?;؛،:]+", " | ", text)
+    text = re.sub(r"[^\w\u0600-\u06ff|]+", " ", text)
     return " " + re.sub(r"\s+", " ", text).strip() + " "
 
 
@@ -63,8 +65,12 @@ def build(feature_index):
         for phrases in (en, ar):
             alts = "|".join(re.escape(norm(p).strip()) for p in sorted(phrases, key=len,
                                                                       reverse=True))
-            if alts:
-                pats.append(re.compile(r"(?:^| )(?:" + alts + r")"))
+            if not alts:
+                continue
+            # Arabic attaches "and"/"so" to the following word, so the left
+            # boundary must accept them; Latin keeps a plain space boundary
+            is_ar = any("\u0600" <= ch <= "\u06ff" for ch in "".join(phrases))
+            pats.append(re.compile(("(?:^|[\sوف])" if is_ar else "(?:^| )") + "(?:" + alts + ")"))
         entries.append({"f": ids, "en": en, "ar": ar, "pats": pats})
     return entries
 
@@ -78,7 +84,8 @@ def extract(entries, text):
             m = pat.search(t)
             if not m:
                 continue
-            window = t[max(0, m.start() - 26):m.start()]
+            window = t[max(0, m.start() - 26):m.start() + 1]   # keep the separating space
+            window = window.rsplit("|", 1)[-1]   # a negation does not cross a clause break
             if any(n in window for n in NEGATIONS):
                 continue
             hits.extend(e["f"])

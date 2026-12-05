@@ -8,7 +8,7 @@
    "rows": 1065,
    "labels": 22,
    "coverage": 0.9427230046948357,
-   "mean_findings": 2.667605633802817,
+   "mean_findings": 2.672300469483568,
    "examples_without_findings": [
     "I've been having a lot of trouble urinating. I feel like I have to go all the time, and when I do, it hurts. My urine is",
     "I have sores on my face that are healing very slowly and are getting infected. The sores are large and painful to the to",
@@ -40,7 +40,7 @@
    "rows": 1200,
    "labels": 24,
    "coverage": 0.9158333333333334,
-   "mean_findings": 2.5233333333333334,
+   "mean_findings": 2.525,
    "examples_without_findings": [
     "There is a silver like dusting on my skin, especially on my lower back and scalp. This dusting is made up of small scale",
     "The skin on my palms and soles is thickened and has deep cracks. These cracks are painful and bleed easily.",
@@ -63,8 +63,8 @@
     "bronchial asthma->Bronchospasm / acute asthma exacerbation": 50
    },
    "text_only_classifier": {
-    "accuracy_5fold": 0.9716666666666667,
-    "std": 0.03020761493398645,
+    "accuracy_5fold": 0.9724999999999999,
+    "std": 0.030345235760055225,
     "note": "trained inside this source alone; its label space is not DDXPlus's"
    }
   }

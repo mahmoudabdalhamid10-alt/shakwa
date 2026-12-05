@@ -203,8 +203,10 @@ function norm(t){
   t = String(t).toLowerCase();
   t = t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g,"");
   t = t.replace(/[أإآىةؤئـ]/g, c => AR_MAP[c]);
-  t = t.replace(/[^\p{L}\p{N}]+/gu," ");
-  return " " + t.trim() + " ";
+  t = t.replace(/\b(but|however|although)\b|لكن|بس /g," | ");   // contrast starts a new clause
+  t = t.replace(/[.,!?;؛،:]+/g," | ");
+  t = t.replace(/[^\p{L}\p{N}|]+/gu," ");
+  return " " + t.replace(/\s+/g," ").trim() + " ";
 }
 const NEG = ["no ","not ","without ","denies","never ","n't ","مفيش","مش ","بدون","من غير","لا يوجد","مافيش"];
 
@@ -309,9 +311,12 @@ const $ = id => document.getElementById(id);
 const LEX = MODEL.lexicon.map(e=>({
   f:e.f,
   pats:[e.en,e.ar].filter(a=>a&&a.length).map(list=>{
+    // Arabic attaches "and"/"so" to the next word (وكحة, وصداع), so the left
+    // boundary has to accept them; Latin words keep a plain space boundary.
+    const isAr=/[\u0600-\u06ff]/.test(list.join(""));
     const alts=list.map(p=>norm(p).trim()).filter(Boolean)
       .sort((x,y)=>y.length-x.length).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-    return alts.length?new RegExp("(?:^| )(?:"+alts.join("|")+")"):null;
+    return alts.length?new RegExp((isAr?"(?:^|[\\sوف])":"(?:^| )")+"(?:"+alts.join("|")+")"):null;
   }).filter(Boolean)
 }));
 
@@ -321,7 +326,9 @@ function extract(text){
     for(const p of e.pats){
       const m=p.exec(t);
       if(!m) continue;
-      const win=t.slice(Math.max(0,m.index-26),m.index);
+      let win=t.slice(Math.max(0,m.index-26),m.index+1);   // keep the separating space
+      const cut=win.lastIndexOf("|");
+      if(cut>=0) win=win.slice(cut+1);      // a negation does not cross a clause break
       if(NEG.some(n=>win.includes(n))) break;
       hits.push(...e.f); break;
     }

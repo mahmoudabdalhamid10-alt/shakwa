@@ -269,7 +269,12 @@ def arabic_for(feature):
     if code in SCALE_AR:
         return f"{SCALE_AR[code]}: {value}"
     if (code, value) in VALUE_AR:
-        return VALUE_AR[(code, value)]
+        label = VALUE_AR[(code, value)]
+        base = EV_AR.get(code)
+        # a bare "no"/"yes" says nothing on its own in a list of findings
+        if base and not label.startswith(base):
+            return f"{base}: {label}"
+        return label
     if value in SITE_AR:
         base = EV_AR.get(code, "")
         return f"{base}: {SITE_AR[value]}"
