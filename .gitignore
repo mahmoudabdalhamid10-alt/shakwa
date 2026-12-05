@@ -1,0 +1,7 @@
+data/raw/
+data/cases.csv.gz
+data/features.npz
+artifacts/
+demo/video/
+__pycache__/
+*.pyc

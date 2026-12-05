@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكوى — من العرض إلى التشخيص</title>
+<style>
+  :root{
+    --ink:#0d1b2a; --muted:#5b6b7c; --line:#dfe6ec; --bg:#f6f8fa;
+    --brand:#0f6b6b; --brand-dark:#0a4f4f; --accent:#c2410c; --ok:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:0}
+  h1{font-size:24px;margin:0;font-weight:700;letter-spacing:0}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
+    font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
+  .lang:hover{border-color:var(--brand);color:var(--brand)}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:15px;margin:0 0 12px;font-weight:700;color:var(--ink)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  label.small{font-size:13px;color:var(--muted)}
+  input[type=number],select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;
+    font-size:14px;font-family:inherit;background:#fff;color:var(--ink);width:88px}
+  select{width:auto}
+  .search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font-size:14px;font-family:inherit;margin-bottom:10px}
+  .search:focus{outline:2px solid rgba(15,107,107,.18);border-color:var(--brand)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;min-height:4px}
+  .chip{background:#eef6f6;border:1px solid #cfe4e4;color:var(--brand-dark);border-radius:999px;
+    padding:5px 10px;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+  .chip b{font-weight:600}
+  .chip button{border:0;background:none;color:var(--brand-dark);cursor:pointer;font-size:15px;
+    line-height:1;padding:0 2px;opacity:.6}
+  .chip button:hover{opacity:1}
+  .list{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid #f0f3f6;
+    font-size:13.5px;cursor:pointer}
+  .item:last-child{border-bottom:0}
+  .item:hover{background:#fafcfc}
+  .item input{margin-top:3px;accent-color:var(--brand);width:15px;height:15px}
+  .item .en{color:var(--muted);font-size:12px;display:block;margin-top:1px;direction:ltr;unicode-bidi:isolate;text-align:start}
+  .item.on{background:#f2f9f9}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;
+    font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .preset:hover{border-color:var(--brand);color:var(--brand)}
+  .res{display:flex;flex-direction:column;gap:10px}
+  .dx{border:1px solid var(--line);border-radius:11px;padding:10px 12px;position:relative;overflow:hidden}
+  .dx.top{border-color:#bcdcdc;background:#fbfefe}
+  .dx .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .dx .name{font-weight:600;font-size:14.5px}
+  .dx .pct{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand-dark);font-size:14px}
+  .dx .meta{color:var(--muted);font-size:12px;margin-top:2px}
+  .bar{height:5px;border-radius:3px;background:#edf1f4;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+  .dx.top .bar i{background:var(--brand-dark)}
+  .hint{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:14px;
+    padding-top:12px}
+  .hint b{color:var(--ink)}
+  .empty{color:var(--muted);font-size:13.5px;padding:22px 6px;text-align:center}
+  footer{margin-top:22px;color:var(--muted);font-size:12px;line-height:1.7}
+  footer a{color:var(--brand-dark)}
+  .warn{background:#fff8f1;border:1px solid #f3ddc6;color:#8a4b12;border-radius:10px;
+    padding:10px 12px;font-size:12.5px;margin-top:14px}
+  .k{display:inline-block;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">ش</div>
+      <div>
+        <h1 id="t-title">شكوى</h1>
+        <div class="sub" id="t-sub">من الأعراض إلى التشخيص المحتمل — موديل مدرّب على بيانات DDXPlus</div>
+      </div>
+    </div>
+    <button class="lang" id="lang">English</button>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="t-input">بيانات الحالة</h2>
+      <div class="row">
+        <label class="small" id="t-age">السن</label>
+        <input type="number" id="age" min="0" max="110" value="45">
+        <label class="small" id="t-sex">النوع</label>
+        <select id="sex">
+          <option value="1" id="t-male">ذكر</option>
+          <option value="0" id="t-female">أنثى</option>
+        </select>
+      </div>
+
+      <div class="presets" id="presets"></div>
+
+      <input class="search" id="search" placeholder="دوّر على عرض… (كحة، ألم صدر، دوخة)">
+      <div class="chips" id="chips"></div>
+      <div class="list" id="list"></div>
+
+      <div class="hint" id="hint"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="t-res">الاحتمالات المرتّبة</h2>
+      <div class="res" id="res"></div>
+      <div class="warn" id="t-warn"></div>
+    </section>
+  </div>
+
+  <footer id="t-foot"></footer>
+</div>
+
+<script>window.MODEL = __MODEL_JSON__; window.METRICS = __METRICS_JSON__;</script>
+<script>
+(function(){
+  const M = window.MODEL, F = M.features, C = M.conditions;
+  const N = F.length, K = C.length, T = M.model.temperature;
+  const IDX = {}; F.forEach((f,i)=>IDX[f.name]=i);
+  const ageIdx = IDX['age'], sexIdx = IDX['sex'];
+
+  const I18N = {
+    ar: {title:"شكوى", sub:"من الأعراض إلى التشخيص المحتمل — موديل مدرّب على بيانات DDXPlus",
+      input:"بيانات الحالة", age:"السن", sex:"النوع", male:"ذكر", female:"أنثى",
+      res:"الاحتمالات المرتّبة", search:"دوّر على عرض… (كحة، ألم صدر، دوخة)",
+      noFindings:"اختار الأعراض اللي عند المريض، والاحتمالات هتتحدّث لوحدها.",
+      hint0:"الموديل لسه مشافش حاجة. اختار عرض واحد على الأقل.",
+      hintN:(k,acc)=>`مع <b>${k}</b> ${k===1?"عرض":"أعراض"}، الموديل بيجيب التشخيص الصح في أول اختيار في حوالي <b>${acc}%</b> من الحالات في بيانات الاختبار.`,
+      warn:"أداة تعليمية على بيانات مرضى مُصنّعة، مش نصيحة طبية ومش بديل عن طبيب. الدقة على مرضى حقيقيين أقل من الأرقام اللي فوق.",
+      foot:`مبني على <a href="https://mila-iqia.github.io/ddxplus/" target="_blank" rel="noopener">DDXPlus</a> (CC-BY 4.0، Tchango وآخرون، NeurIPS 2022). الكود والموديل على جيت هب.`,
+      presets:[["حرارة وكحة ونهجان","preset-fever"],["دوخة ورفرفة قلب","preset-heart"],["ألم صدر بالمجهود","preset-chest"]],
+      presetNames:{fever:"حرارة + كحة + نهجان",heart:"دوخة + رفرفة قلب",chest:"ألم صدر بالمجهود + عرق"},
+      nSelected:(n)=>`${n} مختارة`},
+    en: {title:"Shakwa", sub:"From symptoms to likely diagnosis - a model trained on DDXPlus",
+      input:"The case", age:"Age", sex:"Sex", male:"Male", female:"Female",
+      res:"Ranked conditions", search:"Search a finding... (cough, chest pain, dizziness)",
+      noFindings:"Pick the findings the patient has; the ranking updates as you go.",
+      hint0:"Nothing selected yet. Add at least one finding.",
+      hintN:(k,acc)=>`With <b>${k}</b> finding${k===1?"":"s"}, the true condition is the model's top pick in about <b>${acc}%</b> of held-out test cases.`,
+      warn:"Teaching tool built on synthetic patients. Not medical advice and no substitute for a doctor. Accuracy on real patients is lower than the numbers above.",
+      foot:`Built on <a href="https://mila-iqia.github.io/ddxplus/" target="_blank" rel="noopener">DDXPlus</a> (CC-BY 4.0, Tchango et al., NeurIPS 2022). Code and model on GitHub.`,
+      presets:[["Fever, cough, breathless","preset-fever"],["Dizziness + palpitations","preset-heart"],["Chest pain on effort","preset-chest"]],
+      presetNames:{fever:"Fever + cough + breathless",heart:"Dizziness + palpitations",chest:"Chest pain on effort + sweating"},
+      nSelected:(n)=>`${n} selected`}
+  };
+  let lang = "ar";
+  const t = (k)=>I18N[lang][k];
+  const curve = (window.METRICS && window.METRICS.by_findings) || {};
+  function accFor(k){
+    const keys = Object.keys(curve).map(Number).sort((a,b)=>a-b);
+    if(!keys.length) return null;
+    let best = keys[0];
+    for(const x of keys){ if(x<=k) best = x; }
+    return Math.round(curve[best].top1*100);
+  }
+
+  // --- state
+  const selected = new Set();
+  const $ = (id)=>document.getElementById(id);
+
+  // --- feature list, ordered by how often the finding shows up in the data
+  const all = F.map((f,i)=>({f,i})).filter(x=>x.f.name!=='age'&&x.f.name!=='sex');
+  const symptoms = all.filter(x=>!x.f.ant && !/^E_\d+_@_V_(10|11|123)$/.test(x.f.name));
+  symptoms.sort((a,b)=>(b.f.n||0)-(a.f.n||0));
+  const ranked = all.slice().sort((a,b)=>(b.f.n||0)-(a.f.n||0));
+
+  function label(f){ return (lang==='ar' && f.ar) ? f.ar : f.en; }
+  function sublabel(f){ return (lang==='ar' && f.ar) ? f.en : ''; }
+
+  function renderList(){
+    const q = $('search').value.trim().toLowerCase();
+    const box = $('list'); box.innerHTML='';
+    let rows = symptoms;
+    if(q){
+      rows = ranked.filter(x=>(x.f.ar||'').toLowerCase().includes(q)||
+                               (x.f.en||'').toLowerCase().includes(q)||
+                               x.f.name.toLowerCase().includes(q)).slice(0,60);
+    } else {
+      rows = symptoms.slice(0,30);
+    }
+    if(!rows.length){ box.innerHTML = '<div class="empty">—</div>'; return; }
+    for(const {f,i} of rows){
+      const d = document.createElement('label');
+      d.className = 'item' + (selected.has(f.name)?' on':'');
+      const cb = document.createElement('input'); cb.type='checkbox';
+      cb.checked = selected.has(f.name);
+      cb.onchange = ()=>{ cb.checked ? selected.add(f.name) : selected.delete(f.name); renderAll(); };
+      const span = document.createElement('span');
+      span.innerHTML = `<b>${label(f)}</b>` + (sublabel(f)?`<span class="en">${sublabel(f)}</span>`:'');
+      d.appendChild(cb); d.appendChild(span);
+      box.appendChild(d);
+    }
+  }
+
+  function renderChips(){
+    const box = $('chips'); box.innerHTML='';
+    const names = [...selected];
+    if(!names.length){ box.innerHTML = `<span class="small" style="color:var(--muted);font-size:12.5px">${t('nSelected')(0)}</span>`; return; }
+    for(const n of names){
+      const f = F[IDX[n]];
+      const c = document.createElement('span'); c.className='chip';
+      c.innerHTML = `<b>${label(f)}</b>`;
+      const b = document.createElement('button'); b.textContent='×'; b.title='remove';
+      b.onclick = ()=>{ selected.delete(n); renderAll(); };
+      c.appendChild(b); box.appendChild(c);
+    }
+  }
+
+  function predict(){
+    const x = new Float32Array(N);
+    for(const n of selected){ const i = IDX[n]; if(i!==undefined) x[i]=1; }
+    x[ageIdx] = Math.min(parseFloat($('age').value)||0, 110)/100;
+    x[sexIdx] = parseInt($('sex').value,10)||0;
+    const z = new Float32Array(K);
+    for(let c=0;c<K;c++){
+      const w = M.coef[c]; let s = M.intercept[c];
+      for(let i=0;i<N;i++){ if(x[i]) s += w[i]*x[i]; }
+      z[c] = s/T;
+    }
+    let mx = -Infinity; for(let c=0;c<K;c++) if(z[c]>mx) mx=z[c];
+    let sum=0; const p=new Float32Array(K);
+    for(let c=0;c<K;c++){ p[c]=Math.exp(z[c]-mx); sum+=p[c]; }
+    for(let c=0;c<K;c++) p[c]/=sum;
+    const order = [...Array(K).keys()].sort((a,b)=>p[b]-p[a]);
+    return {p, order};
+  }
+
+  function renderResults(){
+    const box = $('res'); box.innerHTML='';
+    if(!selected.size && !window.__force){
+      box.innerHTML = `<div class="empty">${t('noFindings')}</div>`;
+      $('hint').innerHTML = t('hint0');
+      return;
+    }
+    const {p, order} = predict();
+    const top = order.slice(0,8);
+    for(const c of top){
+      const cond = C[c];
+      const pct = (p[c]*100);
+      const d = document.createElement('div');
+      d.className = 'dx' + (c===order[0]?' top':'');
+      d.innerHTML = `<div class="head"><span class="name">${lang==='ar'&&cond.ar?cond.ar:cond.name}</span>
+        <span class="pct">${pct.toFixed(1)}%</span></div>
+        <div class="meta">ICD-10 ${cond.icd10} · ${lang==='ar'&&cond.ar?cond.name:''}</div>
+        <div class="bar"><i style="width:${Math.max(pct,0.4)}%"></i></div>`;
+      box.appendChild(d);
+    }
+    const k = selected.size;
+    const acc = accFor(k);
+    $('hint').innerHTML = (k && acc!==null) ? t('hintN')(k, acc) : t('hint0');
+  }
+
+  function renderAll(){ renderChips(); renderList(); renderResults(); }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+    $('t-title').textContent = t('title');
+    $('t-sub').textContent = t('sub');
+    $('t-input').textContent = t('input');
+    $('t-res').textContent = t('res');
+    $('t-age').textContent = t('age');
+    $('t-sex').textContent = t('sex');
+    $('t-male').textContent = t('male');
+    $('t-female').textContent = t('female');
+    $('t-warn').textContent = t('warn');
+    $('t-foot').innerHTML = t('foot');
+    $('search').placeholder = t('search');
+    $('lang').textContent = lang==='ar' ? 'English' : 'عربي';
+    renderPresets(); renderAll();
+  }
+
+  const PRESETS = {
+    'preset-fever':  ['E_91','E_201','E_66','E_94','E_220'],
+    'preset-heart':  ['E_82','E_155','E_164','E_76','E_89'],
+    'preset-chest':  ['E_218','E_50','E_66','E_155','E_53']
+  };
+  function renderPresets(){
+    const box = $('presets'); box.innerHTML='';
+    for(const [labelKey,id] of t('presets')){
+      const b = document.createElement('button'); b.className='preset';
+      b.textContent = t('presetNames')[id.split('-')[1]];
+      b.onclick = ()=>{ selected.clear(); PRESETS[id].forEach(n=>selected.add(n)); renderAll(); };
+      box.appendChild(b);
+    }
+  }
+
+  const params = new URLSearchParams(location.search);
+  if(params.get('lang')==='en') lang='en';
+  $('lang').onclick = ()=>{ lang = lang==='ar'?'en':'ar'; applyLang(); };
+  $('search').oninput = renderList;
+  $('age').oninput = renderResults;
+  $('sex').onchange = renderResults;
+  applyLang();
+  const p0 = params.get('preset');
+  if(p0 && PRESETS['preset-'+p0]){ PRESETS['preset-'+p0].forEach(n=>selected.add(n)); renderAll(); }
+  if(params.get('age')){ $('age').value = params.get('age'); renderResults(); }
+})();
+</script>
+</body>
+</html>

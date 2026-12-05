@@ -1,0 +1,20 @@
+This project uses the DDXPlus dataset.
+
+  DDXPlus: A New Dataset For Automatic Medical Diagnosis
+  Arsene Fansi Tchango, Remi Valders, William Kengne, Jean-Philippe Goulet,
+  Luc Bottemanne, Pierre Toussaint, Simon Dallaire, Francois Babin,
+  Pierre-Luc Bacon, Philippe Nadeau, Xavier Bouthillier, Pascal Vincent
+  NeurIPS 2022 Datasets and Benchmarks Track
+  https://mila-iqia.github.io/ddxplus/
+  DOI: 10.6084/m9.figshare.22687585
+  Licence: CC-BY 4.0
+
+DDXPlus patients are synthetic. They were generated with a proprietary medical
+knowledge base and a rule-based diagnosis engine, and the authors state the
+dataset is meant for research, not for clinical deployment.
+
+Changes made in this repository: the raw files were converted into a tidy
+per-case table and a sparse feature matrix; findings were given plain-English
+and Arabic labels; a logistic-regression model was trained and calibrated on
+the training split; weights are redistributed as a derivative of the data under
+the same CC-BY 4.0 terms.

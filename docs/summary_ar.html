@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شكوى — ملخص</title>
+<style>
+  @page{margin:0}
+  body{margin:0;background:#f6f8fa;font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",sans-serif;color:#0d1b2a}
+  .card{width:1080px;min-height:1350px;margin:0 auto;background:#fff;padding:64px 68px;box-sizing:border-box}
+  .top{display:flex;align-items:center;gap:16px;border-bottom:3px solid #0f6b6b;padding-bottom:22px}
+  .mark{width:64px;height:64px;border-radius:16px;background:#0f6b6b;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700}
+  h1{margin:0;font-size:40px}
+  .sub{color:#5b6b7c;font-size:20px;margin-top:4px}
+  h2{font-size:24px;margin:38px 0 14px;color:#0a4f4f}
+  p{font-size:20px;line-height:1.85;margin:0 0 14px}
+  ul{margin:0 0 10px;padding-inline-start:26px}
+  li{font-size:19px;line-height:1.85;margin-bottom:8px}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:19px}
+  th,td{border:1px solid #dfe6ec;padding:10px 14px;text-align:start}
+  th{background:#f2f8f8;font-weight:600}
+  .big{font-size:22px;font-weight:700;color:#0f6b6b}
+  .note{background:#fff8f1;border:1px solid #f3ddc6;color:#8a4b12;border-radius:12px;padding:16px 18px;font-size:18px;line-height:1.8;margin-top:22px}
+  .foot{margin-top:34px;border-top:1px solid #dfe6ec;padding-top:18px;color:#5b6b7c;font-size:16px;line-height:1.9}
+  .kpi{display:flex;gap:16px;margin:18px 0 6px}
+  .kpi div{flex:1;border:1px solid #dfe6ec;border-radius:14px;padding:16px 18px;background:#fbfefe}
+  .kpi b{display:block;font-size:30px;color:#0f6b6b;line-height:1.2}
+  .kpi span{font-size:16px;color:#5b6b7c}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="mark">ش</div>
+    <div>
+      <h1>شكوى</h1>
+      <div class="sub">من الأعراض إلى التشخيص المحتمل — مشروع ماشين ليرنينج على بيانات طبية مفتوحة</div>
+    </div>
+  </div>
+
+  <h2>الفكرة في سطر</h2>
+  <p>بتدخل سن المريض ونوعه والأعراض اللي بيشتكي منها، والموديل بيرجع لك <b>الأمراض المحتملة مرتبة
+  بنسبة ثقة</b> — بتبدأ من العرض اللي قدامك، زي ما بيحصل في العيادة بالظبط، مش من اسم المرض.</p>
+
+  <h2>على أي بيانات</h2>
+  <p>مش على أي كتاب. على <b>DDXPlus</b>، داتاست بحثية منشورة في NeurIPS 2022 برخصة CC-BY:
+  <b>1.29 مليون حالة</b>، <b>49 مرض</b>، <b>223 عرض وعلامة</b>، وكلها متاحة مجانًا للتحميل من
+  غير أي حساب. الحالات مُصنّعة (مش مرضى حقيقيين) وده مذكور صريح في كل مكان في المشروع.</p>
+
+  <h2>الأرقام الحقيقية</h2>
+  <p>كل الأرقام دي على <b>134,529 حالة اختبار</b> الموديل ماشافهاش في التدريب:</p>
+  <div class="kpi">
+    <div><b>92.5%</b><span>التشخيص الأول صح عند 5 أعراض</span></div>
+    <div><b>99.5%</b><span>التشخيص الصح من أول 3 احتمالات</span></div>
+    <div><b>28.3%</b><span>لو عندك عرض واحد بس</span></div>
+  </div>
+  <table>
+    <tr><th>عدد الأعراض المتاحة</th><th>الاختيار الأول صح</th><th>من أول 3 اختيارات</th></tr>
+    <tr><td>عرض واحد</td><td>28.3%</td><td>47.1%</td></tr>
+    <tr><td>3 أعراض</td><td>77.5%</td><td>94.1%</td></tr>
+    <tr><td>5 أعراض</td><td>92.5%</td><td>99.5%</td></tr>
+    <tr><td>8 أعراض</td><td>97.1%</td><td>100%</td></tr>
+    <tr><td>كل الأعراض</td><td>99.7%</td><td>100%</td></tr>
+  </table>
+
+  <h2>ليه رقم الـ 99.7% مش البطل</h2>
+  <p>الرقم ده حقيقي بس <b>منفوخ بطبيعة البيانات</b>: الحالة في DDXPlus بتتولد من المرض بقواعد
+  طبية، فلما تدّي الموديل قائمة الأعراض كاملة بيكاد يستنتج المرض من القواعد نفسها. الرقم اللي
+  يستاهل إنك تقوله هو المنحنى: <b>28% من عرض واحد، و92% من خمس أعراض</b>. وعلى مرضى حقيقيين
+  هيبقى أقل من كده بكتير — مفيش ضوضاء، ولا أمراض مصاحبة، و49 مرض بس بدل آلاف.</p>
+
+  <h2>المشروع فيه إيه</h2>
+  <ul>
+    <li><b>داتاست نضيف</b> — صف لكل حالة، الأعراض بالعربي والإنجليزي، والمرض كـ label، ومعاه
+    قاموس بيانات بيشرح كل عمود وكل عرض.</li>
+    <li><b>موديل</b> — لوجيستيك ريجريشن متعدد الفئات، متدرب على مستويات نقص بيانات مختلفة عشان
+    يشتغل وأنت داخل بأعراض قليلة، ومعاير (calibration) عشان النسب تبقى معنى.</li>
+    <li><b>واجهة تجربها بنفسك</b> — صفحة واحدة بتفتح في المتصفح من غير إنترنت ولا سيرفر،
+    عربي وإنجليزي، والموديل شغال جواها فعليًا.</li>
+    <li><b>تقرير تقييم</b> — مصفوفة الالتباس، وأضعف الأمراض، والأخطاء اللي الموديل بيكررها
+    (زي التهاب الجيوب الحاد والمزمن).</li>
+  </ul>
+
+  <div class="note">
+    <b>مهم:</b> ده مشروع تعليمي وبورتفوليو، مش جهاز طبي ومش بديل عن دكتور. بياناته مُصنّعة،
+    و49 مرض بس، ومفيش أي اعتماد سريري. الاستخدام الحقيقي محتاج تجربة على مرضى حقيقيين وتقييم
+    إكلينيكي مستقل.
+  </div>
+
+  <div class="foot">
+    البيانات: DDXPlus (CC-BY 4.0) — Tchango وآخرون، NeurIPS 2022 ·
+    الكود والموديل والواجهة على جيت هب · الكود برخصة MIT
+  </div>
+</div>
+</body>
+</html>
